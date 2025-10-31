@@ -1,0 +1,17 @@
+const express = require('express')
+const cors = require('cors')
+const jwt = require('jsonwebtoken')
+const bcrypt = require('bcrypt')
+const path = require('path')
+const { openDb, initDb } = require('./db')
+require('dotenv').config()
+const app = express()
+app.use(cors())
+app.use(express.json())
+const JWT_SECRET = process.env.JWT_SECRET || 'dev_secret'
+const PORT = process.env.PORT || 4000
+initDb().then(()=>console.log('DB ready')).catch(e=>console.error(e))
+app.post('/api/orders', async (req,res)=>{ res.json({ok:true}) })
+app.post('/api/login', async (req,res)=>{ res.json({token:'demo-token'}) })
+app.get('/api/menu', (req,res)=> res.json([]))
+app.listen(PORT, ()=>console.log(`Server running on port ${PORT}`))
